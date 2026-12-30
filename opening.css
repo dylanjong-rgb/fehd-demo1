@@ -54,6 +54,7 @@ html:not(.move) .o-cue { display: none; }
 html:not(.move) .o-film { --wide: min(100%, 100svh * 16 / 9); position: static; visibility: visible; overflow: visible; background: none; color: var(--ink); padding-top: clamp(32px, 6vw, 64px); }
 html:not(.move) .o-name { display: block; margin: 0 var(--gutter) 18px; font: 700 var(--t-title)/1.12 var(--title); letter-spacing: var(--title-space, 0); }
 html:not(.move) .o-film > video { position: static; display: block; width: var(--wide); height: auto; aspect-ratio: 16 / 9; margin: auto; background: var(--ink); }
+.o-film > video:fullscreen { object-fit: contain; } /* the whole picture, also on a phone held upright */
 html:not(.move) .o-red { display: none; }
 /* its keys: pause at the left, sound and full screen at the right, inside the film. They fade while it runs; a tap brings them back */
 .js .opening.plain .controls { --wide: min(100%, 100svh * 16 / 9); inset: auto auto 0 calc((100% - var(--wide)) / 2); width: var(--wide); padding: 44px 12px 10px; visibility: visible; background: linear-gradient(transparent, rgb(20 8 12 / .72)); transition: opacity .3s; }
