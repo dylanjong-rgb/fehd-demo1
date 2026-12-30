@@ -9,9 +9,10 @@
 <link rel="icon" href="../logos/fehd_logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Noto+Sans+TC:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Tinos:wght@700&family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400..700&display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../facts.css">
+<link rel="stylesheet" href="../opening.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -46,23 +47,29 @@
 <div class="glow" aria-hidden="true"></div>
 <main id="main">
 <!-- 1. Hero (component 1) -->
-<section class="hero" id="top">
-  <svg class="lines" data-lines="hero" aria-hidden="true"></svg>
-  <div class="film" id="film"><img class="on" src="../photos/hero.webp" alt="一名學生拿着書，站在教大校園" width="2200" height="1467" fetchpriority="high">
-    <img data-src="../photos/pages/walkway.webp" alt="兩名學生走在教大校園" width="1700" height="1133" aria-hidden="true">
-    <img data-src="../photos/pages/picture-book.webp" alt="一名學生在圖書館分享圖畫書" width="1700" height="1133" aria-hidden="true">
-    <img data-src="../photos/pages/harbour-five.webp" alt="學生在維多利亞港前" width="1700" height="1133" aria-hidden="true"></div>
-  <div class="hero-text">
-    <h1>我們培育 <br>幫助別人 <br>成長的人。</h1>
-    <p>教育、幼兒教育、心理學、特殊教育與輔導，由副學位至博士學位。</p>
-    <div class="links"><a class="btn" href="#programmes">尋找課程</a><a class="btn clear" href="#about">關於我們</a></div>
-  </div>
+<section class="hero opening" id="top"><div class="o-stage">
+  <div class="o-names" aria-hidden="true"><span>課程與教學</span><span>幼兒教育</span><span>教育政策與領導</span><span>心理學</span><span>特殊教育與輔導</span><span>課程與教學</span><span>幼兒教育</span><span>教育政策與領導</span><span>心理學</span><span>特殊教育與輔導</span></div>
+  <div class="o-scene"><div class="o-ring">
+    <div class="o-card o-first">
+      <canvas aria-hidden="true"></canvas><svg class="lines" data-lines="hero" aria-hidden="true"></svg>
+      <div class="o-pic"><video src="../film/opening.mp4" poster="../film/opening.webp" muted loop playsinline aria-hidden="true" tabindex="-1" preload="auto"></video></div>
+      <h1><span class="o-line">我們培育</span> <span class="o-line">幫助別人​成長的人。</span></h1>
+      <div class="o-say"><p>教育、幼兒教育、心理學、特殊教育與輔導，由副學位至博士學位。</p>
+      <div class="links"><a class="btn" href="#programmes">尋找課程</a><a class="btn clear" href="#film-block" id="toFilm">觀看影片</a></div></div>
+      <a class="o-cue" href="#about" aria-label="向下滑動"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <div class="o-card o-side"><video src="../film/library.mp4" poster="../film/library.webp" muted loop playsinline aria-hidden="true" tabindex="-1" preload="metadata"></video></div>
+    <div class="o-card o-side"><video src="../film/vr.mp4" poster="../film/vr.webp" muted loop playsinline aria-hidden="true" tabindex="-1" preload="metadata"></video></div>
+    <div class="o-card o-side o-logo" aria-hidden="true"><svg viewBox="14.1 15.9 120 120"><path d="M74.1,18.6c-31.6,0-57.3,25.7-57.3,57.3c0,31.6,25.7,57.3,57.3,57.3s57.3-25.7,57.3-57.3 C131.4,44.3,105.7,18.6,74.1,18.6z M67.4,52.7c-7.6-1.3-14.6-4.5-20.1-9.7c5.7-4.6,12.6-7.8,20.1-9V52.7z M80.4,33.9 c8.5,1.3,16.3,5.1,22.4,10.7c-7,4.7-14.7,7.4-22.4,8.4V33.9z M31.6,75.9c0-8.3,2.4-16.1,6.5-22.6c7.9,7.3,18,11.9,29.3,13.3v1.1 c-7.5,2.9-12.9,10.7-12.9,19.8v26.1C40.9,106.5,31.6,92.3,31.6,75.9z M67.6,117.9V87.5c0-3.9,2.9-7,6.5-7c3.6,0,6.5,3.1,6.5,7 v30.4c-2.1,0.3-4.3,0.5-6.5,0.5S69.7,118.2,67.6,117.9z M93.7,113.6V87.5c0-9.2-5.6-17.1-13.3-19.9v-0.8 c10.9-1,21.5-4.9,30.9-11.4c3.4,6.1,5.3,13.1,5.3,20.5C116.6,92.3,107.3,106.5,93.7,113.6z"/></svg></div>
+  </div></div>
+  <div class="o-film" id="film-block"><p class="o-name">FEHD 簡介 2026</p><video src="../film/film.mp4" poster="../film/film.webp" muted loop playsinline preload="none" aria-label="FEHD 簡介 2026"></video>
+    <div class="o-red"></div></div>
   <div class="controls">
-    <div class="dots" role="group" aria-label="選擇照片"><button aria-label="第 1 張照片" aria-current="true"></button><button aria-label="第 2 張照片" aria-current="false"></button><button aria-label="第 3 張照片" aria-current="false"></button><button aria-label="第 4 張照片" aria-current="false"></button></div>
-    <button class="look" id="look" type="button" aria-pressed="false">全幅照片</button>
+    <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="聲音"><svg class="i off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h3l5-4v12l-5-4H4zM16 10l4 4M20 10l-4 4"/></svg><svg class="i on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h3l5-4v12l-5-4H4zM15.500 9.500a4 4 0 0 1 0 5M18 7a8 8 0 0 1 0 10"/></svg></button>
     <button id="motion" aria-pressed="false" aria-label="暫停動態效果"><svg class="i stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg></button>
+    <button id="bigger" type="button" aria-label="全螢幕" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
-</section>
+</div></section>
 
 <div class="turn">
 <!-- 2. About, with facts and figures (component 6) -->
@@ -70,7 +77,8 @@
   <svg class="lines" data-lines="about" aria-hidden="true"></svg>
   <div class="wrap">
     <div class="head-row"><h2 class="show">關於學院</h2></div>
-    <div class="about-row"><div class="show"><p class="lead">我們是教大師資培訓的主要提供者，也是香港幼兒教育的先驅。</p><p class="text">五個學系涵蓋教學、幼兒教育、政策與領導、心理學，以及特殊教育與輔導。</p><a class="btn" href="pages/glance.html">學院概覽</a></div><div class="show"><span class="shot"><img src="../photos/about.webp" alt="五名學生在教大校園" width="1800" height="1196" loading="lazy" decoding="async"></span></div></div>
+    <p class="story" id="story">我們是教大 <span class="shot" style="--at: 50% 40%"><img src="../photos/pages/class-hand.webp" alt="" loading="lazy" decoding="async"></span> 師資培訓的​主要提供者，​也是​香港 <span class="shot" style="--at: 40% 50%"><img src="../photos/home/ece.webp" alt="" loading="lazy" decoding="async"></span> 幼兒教育的先驅。</p>
+    <div class="aside show"><p class="text">五個學系涵蓋教學、幼兒教育、政策與領導、心理學，以及特殊教育與輔導。</p><a class="btn" href="pages/glance.html">學院概覽</a></div>
     <dl class="facts"><div class="show" style="--i: 0"><dt>個學系</dt><dd class="facts-number">5</dd></div><div class="show" style="--i: 1"><dt>個中心</dt><dd class="facts-number">4</dd></div><div class="show" style="--i: 2"><dt>名教職員</dt><dd class="facts-number">552</dd></div><div class="show" style="--i: 3"><dt>名學生</dt><dd class="facts-number">5,400</dd></div><div class="show" style="--i: 4"><dt>個課程</dt><dd class="facts-number">50+</dd></div></dl>
   </div>
   <div class="spot"><a href="#programmes" aria-label="前往「尋找您的課程」"></a></div>
@@ -85,14 +93,19 @@
       <div class="panel" style="--i: 1">
         <form class="search" id="finder" role="search" aria-label="尋找課程">
           <div class="field"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M16 16l4 4"/></svg><input id="q" type="text" placeholder="學科、程度或學位" aria-label="按學科、程度或學位搜尋" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"><ul id="suggest" role="listbox" aria-label="搜尋建議" hidden></ul></div>
-          <div class="seg" role="group" aria-label="學生類別"><button type="button" data-region="all" aria-pressed="true">全部</button><button type="button" data-region="local" aria-pressed="false">本地</button><button type="button" data-region="non" aria-pressed="false">非本地</button></div>
+          <button class="filter" id="filter" type="button" aria-expanded="false" aria-controls="who"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>篩選</span></button>
+          <div class="who" id="who" role="group" aria-label="學生類別" hidden><p class="card-title">你是哪類學生？</p><button type="button" data-region="all" aria-pressed="true"><span class="item-title">所有學生</span><span class="text small">顯示全部課程</span></button><button type="button" data-region="local" aria-pressed="false"><span class="item-title">本地學生</span><span class="text small">毋須申請學生簽證</span></button><button type="button" data-region="non" aria-pressed="false"><span class="item-title">非本地學生</span><span class="text small">來港就讀需要學生簽證</span></button></div>
           <button class="btn">搜尋</button>
         </form>
-        <div class="levels" id="levels"><button class="level" data-level="sd" aria-expanded="false" aria-controls="found"><span><span class="item-title">副學位</span><span class="text small"></span></span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="level" data-level="ug" aria-expanded="false" aria-controls="found"><span><span class="item-title">學士</span><span class="text small"></span></span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="level" data-level="pg" aria-expanded="false" aria-controls="found"><span><span class="item-title">研究生</span><span class="text small"></span></span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="level" data-level="pdp" aria-expanded="false" aria-controls="found"><span><span class="item-title">專業進修</span><span class="text small"></span></span><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+        <p class="or" id="or">或按程度瀏覽</p>
+        <button class="or" type="button" aria-expanded="false" aria-controls="levels"><span>或按程度瀏覽</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="levels" id="levels" role="group" aria-labelledby="or"><button class="level" data-level="sd" aria-expanded="false" aria-controls="found"><span class="item-title">副學位</span><span class="text">為中學畢業生​及幼稚園教師​而設的文憑</span><span class="n"><span class="small"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="level" data-level="ug" aria-expanded="false" aria-controls="found"><span class="item-title">學士</span><span class="text">全日制學位​及銜接學位</span><span class="n"><span class="small"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="level" data-level="pg" aria-expanded="false" aria-controls="found"><span class="item-title">研究生</span><span class="text">研究及​修課式課程</span><span class="n"><span class="small"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="level" data-level="pdp" aria-expanded="false" aria-controls="found"><span class="item-title">專業進修</span><span class="text">為在職教師​而設的證書</span><span class="n"><span class="small"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
         <div class="found" id="found" hidden><p id="count" role="status"></p><ul id="results"></ul></div>
-        <a class="banner" href="https://www.eduhk.hk/fehd/tc/current_students.php"><span class="shot" style="--at: 50% 20%"><img src="../photos/home/minor.webp" alt="" width="1100" height="733" loading="lazy" decoding="async"></span><div><h3 class="card-title">FEHD 第二主修及副修</h3><p class="text">為您的學位增添第二個專修領域。</p></div><span class="btn">查看選項</span></a>
       </div>
-      <nav class="quick" aria-label="快速連結" style="--i: 2"><a href="https://www.eduhk.hk/fehd/tc/current_students.php">本校學生<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="pages/innovation-hub.html">創新中心<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="pages/visit.html">登記來訪<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="https://www.eduhk.hk/fehd_staffcorner/en/">教職員專區<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+      <div class="beside" style="--i: 2">
+        <a class="second" href="https://www.eduhk.hk/fehd/tc/current_students.php"><span><span class="card-title">FEHD 第二主修及副修</span><span class="text">為您的學位增添第二個專修領域。</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <nav class="quick" aria-label="快速連結"><a href="https://www.eduhk.hk/fehd/tc/current_students.php">本校學生<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="pages/innovation-hub.html">創新中心<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="pages/visit.html">登記來訪<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="https://www.eduhk.hk/fehd_staffcorner/en/">教職員專區<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+      </div>
     </div>
   </div>
 </section>
@@ -102,12 +115,12 @@
 <section class="section" id="departments">
   <div class="wrap">
     <div class="head-row"><div class="show"><h2>五個學系</h2><p class="text intro">由幼兒階段到教育政策。</p></div></div>
-    <ul class="depts">
-      <li class="show"><a class="dept" style="--c: var(--ci)" href="https://www.eduhk.hk/ci/"><div><h3 class="card-title">課程與教學</h3><p class="text">課程、教學、評估與教師發展</p></div><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="shot" style="--at: 50% 45%"><img src="../photos/ci.webp" alt="" width="1300" height="867" loading="lazy" decoding="async"></span></a></li>
-      <li class="show"><a class="dept" style="--c: var(--ece)" href="https://www.eduhk.hk/ece/"><div><h3 class="card-title">幼兒教育</h3><p class="text">幼兒照顧、家庭、社區與兒童發展</p></div><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="shot" style="--at: 50% 36%"><img src="../photos/home/ece.webp" alt="" width="1300" height="867" loading="lazy" decoding="async"></span></a></li>
-      <li class="show"><a class="dept" style="--c: var(--epl)" href="https://www.eduhk.hk/epl/"><div><h3 class="card-title">教育政策與領導</h3><p class="text">領導與教育政策</p></div><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="shot" style="--at: 50% 45%"><img src="../photos/home/epl.webp" alt="" width="1300" height="867" loading="lazy" decoding="async"></span></a></li>
-      <li class="show"><a class="dept" style="--c: var(--ps)" href="https://www.eduhk.hk/ps/"><div><h3 class="card-title">心理學</h3><p class="text">發展、教育、認知、健康與臨床心理學</p></div><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="shot" style="--at: 50% 45%"><img src="../photos/ps.webp" alt="" width="1300" height="867" loading="lazy" decoding="async"></span></a></li>
-      <li class="show"><a class="dept" style="--c: var(--sec)" href="https://www.eduhk.hk/sec/"><div><h3 class="card-title">特殊教育與輔導</h3><p class="text">特殊教育、言語及語言病理學與輔導</p></div><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="shot" style="--at: 50% 42%"><img src="../photos/sec.webp" alt="" width="1300" height="867" loading="lazy" decoding="async"></span></a></li>
+    <ul class="depts" id="depts">
+      <li class="show"><a class="dept" style="--c: var(--ci)" href="https://www.eduhk.hk/ci/"><span class="plate"><img src="../logos/ci_logo.png" alt="" loading="lazy"></span><h3 class="dept-name">課程與教學</h3><p class="text">課程、教學、評估與教師發展</p><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="shot" style="--at: 50% 45%"><img src="../photos/ci.webp" alt="" width="1300" height="867" loading="lazy" decoding="async"></span></a></li>
+      <li class="show"><a class="dept" style="--c: var(--ece)" href="https://www.eduhk.hk/ece/"><span class="plate"><img src="../logos/ece_logo.png" alt="" loading="lazy"></span><h3 class="dept-name">幼兒教育</h3><p class="text">幼兒照顧、家庭、社區與兒童發展</p><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="shot" style="--at: 50% 36%"><img src="../photos/home/ece.webp" alt="" width="1300" height="867" loading="lazy" decoding="async"></span></a></li>
+      <li class="show"><a class="dept" style="--c: var(--epl)" href="https://www.eduhk.hk/epl/"><span class="plate"><img src="../logos/epl_logo.png" alt="" loading="lazy"></span><h3 class="dept-name">教育政策與領導</h3><p class="text">領導與教育政策</p><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="shot" style="--at: 50% 45%"><img src="../photos/home/epl.webp" alt="" width="1300" height="867" loading="lazy" decoding="async"></span></a></li>
+      <li class="show"><a class="dept" style="--c: var(--ps)" href="https://www.eduhk.hk/ps/"><span class="plate"><img src="../logos/ps_logo.png" alt="" loading="lazy"></span><h3 class="dept-name">心理學</h3><p class="text">發展、教育、認知、健康與臨床心理學</p><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="shot" style="--at: 50% 45%"><img src="../photos/ps.webp" alt="" width="1300" height="867" loading="lazy" decoding="async"></span></a></li>
+      <li class="show"><a class="dept" style="--c: var(--sec)" href="https://www.eduhk.hk/sec/"><span class="plate"><img src="../logos/sec_logo.png" alt="" loading="lazy"></span><h3 class="dept-name">特殊教育與輔導</h3><p class="text">特殊教育、言語及語言病理學與輔導</p><span class="go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="shot" style="--at: 50% 42%"><img src="../photos/sec.webp" alt="" width="1300" height="867" loading="lazy" decoding="async"></span></a></li>
     </ul>
   </div>
 </section>
@@ -156,7 +169,7 @@
 <footer id="contact">
   <div class="stay"><div class="wrap">
     <div class="logos"><a href="https://www.eduhk.hk/en/"><img src="../logos/eduhk_logo.svg" alt="香港教育大學" loading="lazy"></a><a href="#top"><img class="fehd" src="../logos/fehd_logo.svg" alt="教育及人類發展學院" loading="lazy"></a></div>
-    <div class="banner"><span class="shot"><img src="../photos/home/touch.webp" alt="" width="1100" height="733" loading="lazy" decoding="async"></span><div><h2 class="card-title">保持聯絡</h2><p class="text">以電郵接收學院消息和活動邀請。</p><nav class="social" aria-label="社交媒體"><a href="https://www.facebook.com/FEHD.EdUHK" aria-label="Facebook"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-8h2.700l.4-3.200h-3.100V7.900c0-.9.3-1.600 1.600-1.600h1.600V3.400A22 22 0 0 0 14.400 3c-2.400 0-4 1.500-4 4.100v2.700H7.700V13h2.700v8z" fill="currentColor" stroke="none"/></svg></a><a href="https://www.instagram.com/fehdeduhk" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><circle cx="16.600" cy="7.400" r=".6"/></svg></a><a href="https://www.youtube.com/channel/UCm2rhsmg8ZvNcGqAKy9TZiQ" aria-label="YouTube"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.500"/><path d="M10.500 9.500l4 2.500-4 2.500z" fill="currentColor"/></svg></a><a href="https://space.bilibili.com/649656097" aria-label="Bilibili"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="7" width="17" height="12" rx="3"/><path d="M8 4l2.500 3M16 4l-2.500 3M8.500 12v2M15.500 12v2"/></svg></a><a href="https://x.com/FEHD_EdUHK" aria-label="X"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a><a href="https://www.linkedin.com/in/fehd-eduhk/" aria-label="LinkedIn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v8M6 6.200v.1M10.500 18v-8M10.500 14c0-2.300 1.300-3.800 3.300-3.800s3.200 1.400 3.200 3.800v4"/></svg></a></nav></div><button class="btn" id="subscribe" aria-haspopup="dialog">訂閱</button></div>
+    <div class="banner"><span class="shot"><img src="../photos/home/touch.webp" alt="" width="1100" height="733" loading="lazy" decoding="async"></span><div><h2 class="card-title">保持聯絡</h2><p class="text">以電郵接收學院消息和活動邀請。</p><div class="touch-row"><nav class="social" aria-label="社交媒體"><a href="https://www.facebook.com/FEHD.EdUHK" aria-label="Facebook"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-8h2.700l.4-3.200h-3.100V7.900c0-.9.3-1.600 1.600-1.600h1.600V3.400A22 22 0 0 0 14.400 3c-2.400 0-4 1.500-4 4.100v2.700H7.700V13h2.700v8z" fill="currentColor" stroke="none"/></svg></a><a href="https://www.instagram.com/fehdeduhk" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><circle cx="16.600" cy="7.400" r=".6"/></svg></a><a href="https://www.youtube.com/channel/UCm2rhsmg8ZvNcGqAKy9TZiQ" aria-label="YouTube"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.500"/><path d="M10.500 9.500l4 2.500-4 2.500z" fill="currentColor"/></svg></a><a href="https://space.bilibili.com/649656097" aria-label="Bilibili"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="7" width="17" height="12" rx="3"/><path d="M8 4l2.500 3M16 4l-2.500 3M8.500 12v2M15.500 12v2"/></svg></a><a href="https://x.com/FEHD_EdUHK" aria-label="X"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a><a href="https://www.linkedin.com/in/fehd-eduhk/" aria-label="LinkedIn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v8M6 6.200v.1M10.500 18v-8M10.500 14c0-2.300 1.300-3.800 3.300-3.800s3.200 1.400 3.200 3.800v4"/></svg></a></nav><button class="btn" id="subscribe" aria-haspopup="dialog">訂閱</button></div></div></div>
   </div></div>
   <div class="foot"><div class="wrap">
     <div class="cols">
@@ -178,5 +191,6 @@
 </dialog>
 <script src="programmes.js"></script>
 <script src="../main.js"></script>
+<script src="../opening.js"></script>
 </body>
 </html>

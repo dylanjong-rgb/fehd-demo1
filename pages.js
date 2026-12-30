@@ -101,7 +101,7 @@
   }
 
   /* ---------- Video ---------- */
-  $$('.video[data-id]').forEach(v => { $('.btn', v).onclick = () => { const f = el('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1`; f.title = v.dataset.title; f.allow = 'autoplay; encrypted-media; fullscreen'; v.classList.add('playing'); v.replaceChildren(f); }; });
+  $$('.video[data-id]').forEach(v => { v.onclick = () => { if (v.classList.contains('playing')) return; const f = el('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1`; f.title = v.dataset.title; f.allow = 'autoplay; encrypted-media; fullscreen'; v.classList.add('playing'); v.replaceChildren(f); }; });
 
   /* ---------- Forms: nothing is sent in this demo ---------- */
   $$('.form').forEach(f => { f.onsubmit = e => { e.preventDefault(); const p = $('.sent', f); p.hidden = false; p.focus(); }; });

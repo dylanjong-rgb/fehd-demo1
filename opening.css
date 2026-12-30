@@ -1,0 +1,89 @@
+/* Homepage hero: scroll-driven opening. Loads after style.css and uses its values.
+   Full card -> turns into a ring of four cards -> the Faculty emblem opens -> film on the full screen -> next section. opening.js drives it. */
+.opening { display: block; height: auto; overflow: clip; background: var(--white); color: var(--white); --cw: 47vmin; --ch: 69vmin; --view: calc(100svh - var(--bar)); --pad: 16px; }
+.move .opening { height: 380svh; }
+.o-stage { position: relative; }
+.move .o-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.o-scene, .o-ring { position: absolute; inset: 0; display: grid; grid-template-columns: 100%; place-items: center; }
+.o-scene { perspective: 1500px; } .o-ring { transform-style: preserve-3d; }
+.o-ring > * { grid-area: 1 / 1; }
+.o-card { width: var(--cw); height: var(--ch); border-radius: 28px; overflow: hidden; backface-visibility: hidden; }
+.o-card > video { width: 100%; height: 100%; object-fit: cover; }
+html:not(.move) :is(.o-side, .o-names) { display: none; }
+
+/* names of the five departments, behind the ring */
+.o-names { position: absolute; left: 0; top: 50%; translate: 0 -50%; display: flex; white-space: nowrap; color: var(--red); font: 700 clamp(56px, 8.4vw, 190px)/1.2 var(--title, Tinos, "Times New Roman", Times, serif); letter-spacing: -.02em; opacity: 0; animation: o-names 60s linear infinite; }
+.paused .o-names { animation-play-state: paused; }
+.o-names span::after { content: ""; display: inline-block; width: .16em; height: .16em; margin: 0 .42em .14em; border: .025em solid; border-radius: 50%; }
+@keyframes o-names { to { transform: translateX(-50%); } }
+
+/* card 1: the opening screen. The title stands at the top left and runs across the upper edge of the film; text and buttons at the bottom right */
+.o-first { --fs: min(8vw, var(--view) * .165); --gap: calc(var(--view) * .035); --side: 36px; --ph: calc(var(--view) - var(--pad) - var(--gap) * 2 - var(--fs) * 1.5); --pw: min(var(--ph) * 16 / 9, 100cqw - 500px); position: relative; width: calc(100% - var(--pad) * 2); height: calc(var(--view) - var(--pad)); background: radial-gradient(60% 55% at 92% 0, #c9281f, transparent), radial-gradient(50% 60% at 0 100%, #4b1038, transparent), #9c1b25; }
+html:not(.move) .o-scene { position: relative; } html:not(.move) .o-ring { position: static; width: 100%; }
+.o-first { container-type: inline-size; }
+.o-first canvas, .o-first .lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.o-first h1 { position: absolute; z-index: 3; inset: var(--gap) var(--side); font: 700 var(--fs)/1 var(--title); letter-spacing: -.035em; pointer-events: none; }
+.o-line { display: block; white-space: nowrap; }
+.o-pic { position: absolute; z-index: 2; left: 0; right: 0; bottom: var(--gap); margin: auto; width: var(--pw); height: var(--ph); overflow: hidden; border-radius: 28px; background: #3a0d1c; }
+.o-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* keeps the white title clear on every shot */
+.o-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#4b0c18e0, #4b0c18b8 calc(var(--fs) * .62), transparent calc(var(--fs) * 1.25), var(--foot, transparent, transparent)); opacity: var(--shade, 1); }
+.o-say { position: absolute; z-index: 3; right: var(--side); bottom: var(--gap); width: clamp(186px, (100cqw - var(--pw)) / 2 - var(--side) - 28px, 340px); }
+.o-say p { font-size: clamp(16px, 1.2vw, 23px); line-height: 1.45; text-wrap: pretty; }
+.o-say .links { display: grid; gap: 12px; margin-top: 24px; } .o-say .btn { padding-inline: 20px; }
+.o-first.off :is(.links, .o-cue) { pointer-events: none; }
+.o-cue { position: absolute; z-index: 4; left: var(--side); bottom: calc(var(--gap) + 6px); width: 48px; height: 48px; display: grid; place-items: center; border: 1.5px solid #fff8; border-radius: 50%; }
+html:not(.move) .o-cue { display: none; }
+
+/* card 4: the emblem in its own colour on a light card */
+.o-logo { background: var(--tint); display: grid; place-items: center; }
+.o-logo svg { width: 27vmin; height: 27vmin; fill: var(--red); }
+
+/* the film. opening.js cuts it to the shape of the emblem, then lets it fill the screen */
+.o-film { position: absolute; inset: 0; z-index: 5; overflow: hidden; background: var(--ink); visibility: hidden; }
+.o-film > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.o-name { display: none; }
+.o-red { position: absolute; inset: 0; background: var(--red); opacity: 0; pointer-events: none; }
+/* the round button is the sound. It stays in reach while there is sound; the pause key shows for the keyboard and while everything is paused */
+.opening .controls { z-index: 6; right: var(--gutter); bottom: 40px; opacity: 1; transition: none; clip-path: none; pointer-events: auto; }
+.opening .sound { display: grid !important; } .opening:not(.paused) #motion:not(:focus-visible) { position: absolute; clip-path: inset(50%); }
+.move .o-pic { cursor: pointer; }
+.opening.home .controls { bottom: auto; top: calc(var(--view) * .035 + 6px); right: calc(var(--pad) + 36px); } .opening:not(.full, .home, .loud, .paused) .controls { visibility: hidden; }
+.move #bigger, #bigger[hidden] { display: none; }
+/* phones, tablets and less motion (no .move): the card, then the whole film from edge to edge. Its captions run to the sides, so it is never cropped */
+html:not(.move) .o-film { --wide: min(100%, 100svh * 16 / 9); position: static; visibility: visible; overflow: visible; background: none; color: var(--ink); padding-top: clamp(32px, 6vw, 64px); }
+html:not(.move) .o-name { display: block; margin: 0 var(--gutter) 18px; font: 700 var(--t-title)/1.12 var(--title); letter-spacing: var(--title-space, 0); }
+html:not(.move) .o-film > video { position: static; display: block; width: var(--wide); height: auto; aspect-ratio: 16 / 9; margin: auto; background: var(--ink); }
+html:not(.move) .o-red { display: none; }
+/* its keys: pause at the left, sound and full screen at the right, inside the film. They fade while it runs; a tap brings them back */
+.js .opening.plain .controls { --wide: min(100%, 100svh * 16 / 9); inset: auto auto 0 calc((100% - var(--wide)) / 2); width: var(--wide); padding: 44px 12px 10px; visibility: visible; background: linear-gradient(transparent, rgb(20 8 12 / .72)); transition: opacity .3s; }
+.opening.plain .controls > button { order: 1; background: rgb(20 8 12 / .55); color: var(--white); box-shadow: none; } .opening.plain .controls > #motion { order: 0; margin-right: auto; position: relative; clip-path: none; }
+.opening.plain .controls svg { width: 26px; height: 26px; }
+.js .opening.plain.quiet .controls:not(:focus-within) { opacity: 0; pointer-events: none; }
+@media (hover: none) { .opening .controls > button:hover::before { transform: translateX(-101%); } } /* no colour left behind after a tap */
+
+@media (max-width: 1024px) and (orientation: portrait) { .opening { --cw: 54vmin; --ch: 80vmin; } .move .opening { height: 340svh; } }
+@media (max-width: 640px) and (orientation: portrait) { .opening { --cw: 64vmin; --ch: 94vmin; } }
+@media (max-width: 900px) {
+  .opening { --pad: 10px; }
+  .o-first { --fs: min(15.6vw, var(--view) * .092); --gap: 18px; --side: 18px; --say: 176px; } html:not(.move) .o-first { min-height: 620px; }
+  .o-first h1 { inset: var(--gap) 18px calc(var(--say) + 6px); display: flex; flex-direction: column; justify-content: space-between; } .o-line { white-space: normal; text-wrap: balance; } .o-line:last-child { text-align: right; }
+  .o-pic { --foot: transparent calc(100% - var(--fs) * 1.25), #4b0c18b8 calc(100% - var(--fs) * .62), #4b0c18e0; width: calc(100% - 36px); height: auto; top: calc(var(--gap) + var(--fs) * (var(--rows, 2) - .45)); bottom: calc(var(--say) + 6px + var(--fs) * 1.55); border-radius: 20px; }
+  .o-say { inset: auto 18px 18px; width: auto; } .o-say p { font-size: var(--t-small); }
+  .o-say .links { display: flex; gap: 10px; margin-top: 14px; } .o-say .btn { flex: 1 1 auto; max-width: 260px; padding-inline: clamp(12px, 4.6vw, 26px); font-size: 15px; }
+  .o-cue { display: none; }
+  .opening .controls { bottom: 24px; right: 20px; } .opening.home .controls { top: calc(var(--mid, 200px) - 24px); right: calc(var(--pad) + 28px); }
+}
+/* on the red card the main button is white */
+.o-say .btn:first-child { background: var(--white); color: var(--red); border-color: var(--white); }
+.o-say .btn:first-child:is(:hover, :focus-visible) { color: var(--white); }
+@media (max-width: 385px) { .o-say .btn { font-size: 14px; } }
+@media (max-width: 345px) { .o-first { --say: 236px; } .o-say .btn { max-width: none; } }
+/* Chinese: the first line is short, the second breaks only where the translation allows it */
+:is(:lang(zh-Hant), :lang(zh-Hans)) .o-first { --rows: 1; } :is(:lang(zh-Hant), :lang(zh-Hans)) .o-first h1 { letter-spacing: 0; word-break: keep-all; } :is(:lang(zh-Hant), :lang(zh-Hans)) .o-names { letter-spacing: 0; }
+/* a phone on its side: title and text on the left, the film on the right */
+@media (max-width: 900px) and (max-height: 480px) {
+  .o-first { --fs: 34px; } .o-first h1 { justify-content: flex-start; } .o-line { white-space: nowrap; } .o-line:last-child { text-align: left; }
+  .o-pic { --foot: transparent, transparent; inset: var(--gap) 18px var(--gap) auto; width: 40%; } .o-pic::after { display: none; }
+  .o-say { right: auto; width: calc(60% - 60px); } .o-say .btn { padding-inline: 12px; }
+}
