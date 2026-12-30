@@ -448,6 +448,7 @@ dialog .btn { margin-top: var(--s3); }
   .top svg { display: none; }
   .pic > div { width: 54%; }
 }
+.js:not(.move) .research .btn.clear, .js:not(.move) .research .btn.clear:is(:hover, :focus-visible) { background: var(--red); border-color: var(--red); color: var(--white); } /* without motion and on phones the page does not turn red */
 @media (max-width: 1180px) {
   .head nav { display: none; }
   .hero-text p { max-width: 22em; } .hero h1 { font-size: 40px; }

@@ -237,7 +237,7 @@ body.red .page .head-row > .btn:is(:hover, :focus-visible) { color: var(--red); 
   .split, .theme, .leader { gap: var(--s3); } .paths, .names, .with-side { gap: var(--s4); }
   .paths > .shot, .names > .shot { position: relative; top: 0; aspect-ratio: 3 / 2; }
   .names > .shot { order: -1; position: sticky; top: 12px; z-index: 1; aspect-ratio: 2 / 1; }
-  .names a { font-size: calc(var(--t-title) * .74); } .names a:is(.on, :focus-visible) { transform: none; }
+  .names a, .names a:is(.on, :focus-visible) { color: var(--ink); } .names a { font-size: calc(var(--t-title) * .74); } .names a:is(.on, :focus-visible) { transform: none; }
   .side-card { position: static; order: -1; }
   .leader .shot { max-width: 300px; }
   .fold > div { padding-right: 0; }
