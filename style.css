@@ -38,6 +38,12 @@
   --ease: cubic-bezier(.22, .8, .3, 1); --sweep: cubic-bezier(.6, 0, .2, 1);
 }
 @media (max-width: 900px) { :root { --bar: 112px; --logo: 56px; --control: 48px; --t-display: clamp(38px, 32px + 1.67vw, 48px); } }
+/* laptop: wide but low. Everything is one step smaller and follows the height of the screen, so a section has air around it */
+@media (min-width: 1181px) and (max-height: 860px) { :root {
+  --t-display: clamp(38px, min(3.6vw, (100svh - 148px) * .072), 60px); --t-title: clamp(34px, 5.4svh, 46px); --t-lead: clamp(21px, 3.2svh, 27px);
+  --t-card: clamp(19px, 2.7svh, 22px); --t-item: clamp(17px, 2.3svh, 19px); --t-body: 17px; --t-small: 15px;
+  --section: clamp(64px, 11.5svh, 100px); --after-head: clamp(28px, 5svh, 44px); --block: clamp(36px, 5.6svh, 48px); --card-pad: clamp(18px, 3svh, 24px); --card-gap: 16px; --control: 48px;
+} }
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; margin: 0; }
@@ -341,11 +347,18 @@ body.red .dept { outline: 1px solid rgb(255 255 255 / .45); }
 .cols { display: grid; grid-template-columns: 1fr 1.4fr 1fr 1.4fr; gap: var(--s5) var(--s4); padding-block: var(--s6) var(--s5); font-size: var(--t-small); }
 .cols nav { display: grid; justify-items: start; align-content: start; }
 .cols h2 { font: 600 var(--t-body)/1.5 var(--sans); letter-spacing: 0; margin-bottom: var(--s1); }
-.cols a { padding-block: 6px; opacity: .92; transition: opacity .3s; }
-.cols a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+.cols a { padding-block: 6px; opacity: .92; }
+/* the same as the menu: an arrow comes in from the left, the text makes room for it and the other links step back */
+.foot :is(.cols, .legal) a { position: relative; transition: opacity .3s, translate .45s var(--ease); }
+.foot :is(.cols, .legal) a::before { content: ""; position: absolute; left: -24px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 12h16M14 6l6 6-6 6%22/%3E%3C/svg%3E') center / contain no-repeat; opacity: 0; translate: -10px 0; transition: opacity .3s, translate .45s var(--ease); }
+@media (hover: hover) {
+  .cols nav:has(a:hover) a:not(:hover) { opacity: .6; }
+  .cols a:hover { opacity: 1; translate: 24px 0; }
+  .foot :is(.cols, .legal) a:hover::before { opacity: 1; translate: 0 0; }
+}
+.cols a:focus-visible { opacity: 1; translate: 24px 0; } .foot :is(.cols, .legal) a:focus-visible::before { opacity: 1; translate: 0 0; }
 .cols address { font-style: normal; }
 .legal { padding-bottom: var(--s4); font-size: var(--t-small); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s4); }
-.legal a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
 /* ---------- Subscribe pop-up ---------- */
 dialog { margin: auto; width: min(560px, 100vw - 40px); max-height: 90svh; border: 0; border-radius: calc(var(--r) + 4px); padding: clamp(28px, 4vw, 44px); color: var(--ink); --fg: var(--ink); --soft: var(--grey); }
@@ -359,6 +372,15 @@ dialog input[type=email] { width: 100%; height: var(--control); margin-top: var(
 dialog .check { display: flex; align-items: center; gap: 12px; font-weight: 400; border: 1px solid var(--hair); border-radius: 14px; padding: 16px 20px; }
 dialog .check input { width: 22px; height: 22px; accent-color: var(--red); }
 dialog .btn { margin-top: var(--s3); }
+
+/* ---------- Laptop: smaller photos and cards, more space between them ---------- */
+@media (min-width: 1181px) and (max-height: 860px) {
+  .about-row { grid-template-columns: 1fr 1fr; gap: clamp(56px, 7vw, 110px); }
+  .dept { min-height: clamp(84px, 12.4svh, 106px); grid-template-columns: 1fr auto 34%; } .dept > div { padding-block: var(--s2); } .dept .text { max-width: none; } .dept .go { width: 48px; height: 48px; }
+  .themes { column-gap: var(--s3); } .themes .shot { aspect-ratio: 1.5; } .teach { column-gap: var(--s3); }
+  .news { column-gap: var(--s5); } .news .shot { margin-bottom: var(--s2); } .news-end { margin-top: var(--s4); }
+  .stay .wrap { padding-block: var(--s5); } .stay .logos { --logo: 84px; }
+}
 
 /* ---------- Entrances ---------- */
 .js.move .show { opacity: 0; transform: translateY(28px); transition: opacity .8s calc(var(--i, 0) * .08s), transform 1s var(--ease) calc(var(--i, 0) * .08s), color .3s .3s; }
