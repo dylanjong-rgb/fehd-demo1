@@ -179,6 +179,22 @@
   $$('.hero-text > *').forEach((e, i) => e.style.setProperty('--i', i));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('in'); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.show').forEach(e => io.observe(e));
+
+  /* Facts and figures: the digits roll like a counter, once, when the number comes into view. Afterwards it is plain text again */
+  if (!still) {
+    const rolls = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      rolls.unobserve(e.target);
+      const wait = 150 + 110 * (+e.target.parentElement.style.getPropertyValue('--i') || 0);
+      Promise.all($$('.reel i', e.target).map((r, k) => r.animate([{ transform: 'none' }, { transform: `translateY(${1 - r.children.length}em)` }],
+        { duration: 1500 + 350 * k, delay: wait, easing: 'cubic-bezier(.2, .7, .15, 1)', fill: 'both' }).finished)).then(() => { e.target.textContent = e.target.dataset.n; });
+    }), { rootMargin: '0px 0px -15% 0px' });
+    $$('.facts-number').forEach(dd => {
+      const n = dd.dataset.n = dd.textContent;
+      dd.innerHTML = [...n].map(c => /\d/.test(c) ? `<span class="reel">${c}<i aria-hidden="true">${[...Array(11 + +c).keys()].map(d => `<b>${d % 10}</b>`).join('')}</i></span>` : c).join('');
+      rolls.observe(dd);
+    });
+  }
   requestAnimationFrame(() => { hero.classList.add('in'); requestAnimationFrame(frame); });
   if (find && location.hash === '#programmes') addEventListener('load', () => scrollTo({ top: from + pull + hold, behavior: 'instant' }));
 
