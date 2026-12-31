@@ -14,8 +14,7 @@
 <link rel="stylesheet" href="facts.css">
 <link rel="stylesheet" href="hero.css">
 <script>document.documentElement.classList.add('js')</script>
-<script>/* entrance of the homepage: on the first visit and after a reload, not on the way back from another page */
-try { const again = performance.getEntriesByType('navigation')[0]?.type === 'reload'; if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && (again || !sessionStorage.fehdSeen)) document.documentElement.classList.add('entering'); sessionStorage.fehdSeen = 1; } catch {}</script>
+<script>/* demo: ?hero=2 in the address shows the second hero */ if (new URLSearchParams(location.search).get('hero') === '2') document.documentElement.classList.add('hero-2')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,13 +52,17 @@ try { const again = performance.getEntriesByType('navigation')[0]?.type === 'rel
   <div class="front-in">
     <div class="front-say">
       <p class="front-name">Faculty of Education and Human Development</p>
-      <h1><span>We educate the</span> <span>people who help</span> <span>others grow.</span></h1>
-      <p class="front-text">Education, early childhood, psychology, special education and counselling, from sub-degree to doctoral study.</p>
-      <div class="links"><a class="btn" href="#programmes">Find a programme</a></div>
+      <div class="front-words">
+        <div class="front-word on"><h1 class="front-title"><span>We educate the</span> <span>people who help</span> <span>others grow.</span></h1><p class="front-text">Education, early childhood, psychology, special education and counselling, from sub-degree to doctoral study.</p><div class="links"><a class="btn" href="#programmes">Find a programme</a></div></div>
+        <div class="front-word"><p class="front-title"><span>Our students</span> <span>stand out in</span> <span>Hong Kong.</span></p><p class="front-text">Nine FEHD students were honoured in the 2026 “Study in Hong Kong” awards, two of them among the top ten.</p><div class="links"><a class="btn" href="pages/news-detail.html">Read the story</a></div></div>
+        <div class="front-word"><p class="front-title"><span>Research for</span> <span>schools and</span> <span>families.</span></p><p class="front-text">Four research themes, from the education workforce to child and youth wellbeing.</p><div class="links"><a class="btn" href="pages/research-themes.html">Explore our research</a></div></div>
+        <div class="front-word"><p class="front-title"><span>Ten years as</span> <span>The Education</span> <span>University.</span></p><p class="front-text">FEHD is one of its three faculties, with five departments and four research centres.</p><div class="links"><a class="btn" href="pages/glance.html">About the Faculty</a></div></div>
+      </div>
     </div>
     <div class="front-side"><div class="front-photos" role="group" aria-label="Photos">
-      <img class="on" fetchpriority="high" src="photos/events/study-in-hk-awards.webp" alt="Students on stage at the 2026 “Study in Hong Kong” Top 10 Outstanding International Students Awards Ceremony" width="1256" height="730" style="--at: 50% 50%" decoding="async"><span class="front-caption small on">“Study in Hong Kong” Awards 2026</span>
-      <img loading="lazy" src="photos/events/graduation.webp" alt="Graduates and professors at the 2026 Graduation Ceremony" width="1200" height="630" style="--at: 50% 50%" decoding="async"><span class="front-caption small">Graduation Ceremony 2026</span>
+      <video class="front-loop" poster="film/hero-loop.webp" src="film/hero-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <img class="on" fetchpriority="high" src="photos/events/graduation.webp" alt="Graduates and professors at the 2026 Graduation Ceremony" width="1200" height="630" style="--at: 50% 50%" decoding="async"><span class="front-caption small on">Graduation Ceremony 2026</span>
+      <img loading="lazy" src="photos/events/study-in-hk-awards.webp" alt="Students on stage at the 2026 “Study in Hong Kong” Top 10 Outstanding International Students Awards Ceremony" width="1256" height="730" style="--at: 50% 50%" decoding="async"><span class="front-caption small">“Study in Hong Kong” Awards 2026</span>
       <img loading="lazy" src="photos/events/giftedness-conference.webp" alt="Guests on stage at the International Conference on Giftedness and Talent Development 2026" width="1200" height="630" style="--at: 55% 50%" decoding="async"><span class="front-caption small">Conference on Giftedness and Talent Development 2026</span>
       <img loading="lazy" src="photos/events/10th-anniversary.webp" alt="Guests on stage at the banquet for the 10th anniversary of the University’s retitling" width="1200" height="630" style="--at: 20% 50%" decoding="async"><span class="front-caption small">EdUHK 10th Anniversary</span>
       <div class="front-dots"></div>
@@ -69,11 +72,13 @@ try { const again = performance.getEntriesByType('navigation')[0]?.type === 'rel
         <button id="next" type="button" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
+    <div class="front-pick" role="group" aria-label="Choose the film or a photo"></div>
     <div class="front-cards">
       <button class="front-video" type="button" aria-haspopup="dialog"><img src="film/card.webp" alt=""><span class="front-play"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg></span><span class="small">Watch our film</span></button>
       <a class="front-news" href="pages/news-detail.html"><span class="small">Latest news<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="item-title">FEHD Students Shine as Top 10 Outstanding International Students in 2026 “Study in Hong Kong” Awards</span></a>
     </div></div>
   </div>
+  <div class="front-switch small" role="group" aria-label="Homepage hero, demo"><button type="button">Version 1</button><button type="button">Version 2</button></div>
   <dialog class="front-film" aria-label="About FEHD 2026"><button class="x" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><video src="film/film.mp4" poster="film/film.webp" controls playsinline preload="none"></video></dialog>
 </section>
 

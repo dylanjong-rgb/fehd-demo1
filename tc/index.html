@@ -14,8 +14,7 @@
 <link rel="stylesheet" href="../facts.css">
 <link rel="stylesheet" href="../hero.css">
 <script>document.documentElement.classList.add('js')</script>
-<script>/* entrance of the homepage: on the first visit and after a reload, not on the way back from another page */
-try { const again = performance.getEntriesByType('navigation')[0]?.type === 'reload'; if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && (again || !sessionStorage.fehdSeen)) document.documentElement.classList.add('entering'); sessionStorage.fehdSeen = 1; } catch {}</script>
+<script>/* demo: ?hero=2 in the address shows the second hero */ if (new URLSearchParams(location.search).get('hero') === '2') document.documentElement.classList.add('hero-2')</script>
 </head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
@@ -53,13 +52,17 @@ try { const again = performance.getEntriesByType('navigation')[0]?.type === 'rel
   <div class="front-in">
     <div class="front-say">
       <p class="front-name">教育及人類發展學院</p>
-      <h1><span>我們培育</span> <span>幫助別人</span> <span>成長的人</span></h1>
-      <p class="front-text">教育、幼兒教育、心理學、特殊教育與輔導，由副學位至博士學位。</p>
-      <div class="links"><a class="btn" href="#programmes">尋找課程</a></div>
+      <div class="front-words">
+        <div class="front-word on"><h1 class="front-title"><span>我們培育</span> <span>幫助別人</span> <span>成長的人</span></h1><p class="front-text">教育、幼兒教育、心理學、特殊教育與輔導，由副學位至博士學位。</p><div class="links"><a class="btn" href="#programmes">尋找課程</a></div></div>
+        <div class="front-word"><p class="front-title"><span>我們的學生</span> <span>在香港</span> <span>脫穎而出</span></p><p class="front-text">九名 FEHD 學生在 2026 年「留學香港」獎項中獲表揚，其中兩人躋身十大。</p><div class="links"><a class="btn" href="pages/news-detail.html">閱讀報道</a></div></div>
+        <div class="front-word"><p class="front-title"><span>為學校</span> <span>與家庭</span> <span>而做的研究</span></p><p class="front-text">四個研究主題，由教育人才培訓到兒童及青少年的身心健康。</p><div class="links"><a class="btn" href="pages/research-themes.html">了解我們的研究</a></div></div>
+        <div class="front-word"><p class="front-title"><span>香港</span> <span>教育大學</span> <span>正名十周年</span></p><p class="front-text">本院是教大三個學院之一，設有五個學系和四個研究中心。</p><div class="links"><a class="btn" href="pages/glance.html">關於學院</a></div></div>
+      </div>
     </div>
     <div class="front-side"><div class="front-photos" role="group" aria-label="照片">
-      <img class="on" fetchpriority="high" src="../photos/events/study-in-hk-awards.webp" alt="學生在 2026「留學香港」十大傑出留學生評選頒獎典禮的台上" width="1256" height="730" style="--at: 50% 50%" decoding="async"><span class="front-caption small on">「留學香港」頒獎典禮 2026</span>
-      <img loading="lazy" src="../photos/events/graduation.webp" alt="畢業生與教授在 2026 年畢業典禮合照" width="1200" height="630" style="--at: 50% 50%" decoding="async"><span class="front-caption small">2026 年畢業典禮</span>
+      <video class="front-loop" poster="../film/hero-loop.webp" src="../film/hero-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <img class="on" fetchpriority="high" src="../photos/events/graduation.webp" alt="畢業生與教授在 2026 年畢業典禮合照" width="1200" height="630" style="--at: 50% 50%" decoding="async"><span class="front-caption small on">2026 年畢業典禮</span>
+      <img loading="lazy" src="../photos/events/study-in-hk-awards.webp" alt="學生在 2026「留學香港」十大傑出留學生評選頒獎典禮的台上" width="1256" height="730" style="--at: 50% 50%" decoding="async"><span class="front-caption small">「留學香港」頒獎典禮 2026</span>
       <img loading="lazy" src="../photos/events/giftedness-conference.webp" alt="嘉賓在 2026「資優與才能發展」國際研討會的台上" width="1200" height="630" style="--at: 55% 50%" decoding="async"><span class="front-caption small">「資優與才能發展」國際研討會 2026</span>
       <img loading="lazy" src="../photos/events/10th-anniversary.webp" alt="嘉賓在教大正名十周年晚宴的台上" width="1200" height="630" style="--at: 20% 50%" decoding="async"><span class="front-caption small">教大正名十周年</span>
       <div class="front-dots"></div>
@@ -69,11 +72,13 @@ try { const again = performance.getEntriesByType('navigation')[0]?.type === 'rel
         <button id="next" type="button" aria-label="下一張照片"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
+    <div class="front-pick" role="group" aria-label="選擇影片或照片"></div>
     <div class="front-cards">
       <button class="front-video" type="button" aria-haspopup="dialog"><img src="../film/card.webp" alt=""><span class="front-play"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg></span><span class="small">觀看影片</span></button>
       <a class="front-news" href="pages/news-detail.html"><span class="small">最新消息<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="item-title">FEHD 學生獲選 2026 年「留學香港」十大傑出國際學生</span></a>
     </div></div>
   </div>
+  <div class="front-switch small" role="group" aria-label="首頁主圖示範"><button type="button">版本一</button><button type="button">版本二</button></div>
   <dialog class="front-film" aria-label="FEHD 簡介 2026"><button class="x" type="button" aria-label="關閉"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><video src="../film/film.mp4" poster="../film/film.webp" controls playsinline preload="none"></video></dialog>
 </section>
 
