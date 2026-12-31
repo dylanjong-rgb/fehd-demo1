@@ -21,7 +21,15 @@
     [...dots.children].forEach((b, j) => b.setAttribute('aria-current', j === at));
     dots.style.setProperty('--run', paused() ? 1 : 0); play();
   }
-  function play() { if (second() && at < 0 && seen && !paused() && !film.open) loop.play().catch(() => {}); else loop.pause(); }
+  // the film starts silent, as browsers ask; its music is a file of its own, loaded after a click on the sound button
+  const sound = $('#sound'), music = new Audio(); music.preload = 'none'; music.loop = true; music.src = loop.getAttribute('src').replace('loop.mp4', 'sound.m4a');
+  const loud = () => sound.getAttribute('aria-pressed') === 'true';
+  sound.onclick = () => { sound.setAttribute('aria-pressed', !loud()); if (loud() && paused()) $('#motion').click(); play(); };
+  function play() {
+    const on = second() && at < 0 && seen && !paused() && !film.open;
+    if (on) loop.play().catch(() => {}); else loop.pause();
+    if (on && loud()) music.play().catch(() => {}); else music.pause();
+  }
   $('#prev').onclick = () => show(at - 1); $('#next').onclick = () => show(at + 1);
   let from = null; // a swipe on the photo
   box.addEventListener('touchstart', e => { from = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });

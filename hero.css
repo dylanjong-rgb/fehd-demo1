@@ -80,7 +80,8 @@
 @media (max-width: 900px) { .front-switch { position: relative; left: 0; bottom: 0; width: max-content; margin: var(--s4) auto 0; } .front-switch button { min-height: 44px; } }
 
 /* Version 2: the film takes the place of the red panel, larger and without a frame. A small tray on its lower edge holds the film and the photos to choose from */
-.front-loop, .front-pick { display: none; }
+.front-loop, .front-pick, .front .mute { display: none; }
+.hero-2 .front-photos:not(:has(img.on)) .controls > .mute { display: grid !important; } /* only while the film shows */
 @media (min-width: 901px) { .hero-2 .front-name { max-width: calc(37vw - var(--gutter) - 16px); } }
 .hero-2 .front::before, .hero-2 .front-side::before, .hero-2 .front-news, .hero-2 .front-dots, .hero-2 #prev, .hero-2 #next, .hero-2 .front-video img { display: none; }
 .hero-2 .front-side { grid-area: auto; align-self: stretch; position: absolute; inset: -20px calc(var(--gutter) * -1) -8px calc(37vw - var(--gutter)); display: block; max-height: none; }
