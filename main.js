@@ -134,7 +134,6 @@
     if (opened < 1) { opened = Math.min(1, opened + dt / 1700); shape(); }
     // the About lines rest while the photo lies over them
     if (!paused && !calm) { clock += dt; ribbons.forEach(r => { if (r.seen && !(t === 1 && r.name === 'about')) flow(r, clock); }); }
-    if (bits.length) light();
     if (!calm && find) {
       if (scrollY >= from + pull) settled = true; else if (scrollY < from + pull * .55) settled = false;
       const goal = settled ? 1 : .24 * clamp((scrollY - from) / pull), s = dt / 1000;
@@ -160,23 +159,6 @@
     const y = scrollY, past = y > hero.offsetHeight;
     if (past !== head.classList.contains('bar')) { head.classList.toggle('bar', past); head.classList.remove('ready', 'up'); requestAnimationFrame(() => head.classList.add('ready')); }
     if (Math.abs(y - headY) > 6) { head.classList.toggle('up', y < headY && !covers()); unpeek(); headY = y; }
-  }
-  /* About: the statement lights up word by word (character by character in Chinese) while it moves up the screen */
-  const story = $('#story'), bits = [];
-  if (story && !calm) {
-    const han = root.lang.startsWith('zh');
-    [...story.childNodes].forEach(n => {
-      if (n.nodeType !== 3) return bits.push(n);
-      const parts = n.textContent.split(han ? /(?<=[^\s])(?=[^，。、\s])/ : /(\s+)/).map(t => { if (!t.trim()) return document.createTextNode(t); const s = document.createElement('span'); s.textContent = t; bits.push(s); return s; });
-      n.replaceWith(...parts);
-    });
-    story.classList.add('dim');
-  }
-  let lit = -1;
-  function light() {
-    const b = story.getBoundingClientRect(), n = Math.round(bits.length * clamp((innerHeight * .86 - b.top) / (b.height + innerHeight * .3)));
-    if (n === lit) return;
-    lit = n; bits.forEach((s, i) => s.classList.toggle('lit', i < n));
   }
   const fit = () => { shape(); ribbons.forEach(r => { dress(r); if (paused) flow(r, clock); }); measure(); drawn = -1; };
   fit();
@@ -206,6 +188,9 @@
   }
   requestAnimationFrame(() => { hero.classList.add('in'); requestAnimationFrame(frame); });
   if (find && !calm && location.hash === '#programmes') addEventListener('load', () => scrollTo({ top: from + pull + hold, behavior: 'instant' }));
+
+  /* ---------- Video ---------- */
+  $$('.video[data-id]').forEach(v => { v.onclick = () => { if (v.classList.contains('playing')) return; const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1`; f.title = v.dataset.title; f.allow = 'autoplay; encrypted-media; fullscreen'; v.classList.add('playing'); v.replaceChildren(f); }; });
 
   /* ---------- Menu ---------- */
   const burger = $('.burger'), menus = $('#menus'), BASE = $('script[src$="main.js"]').src.replace(/main\.js$/, '');

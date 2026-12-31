@@ -1,0 +1,80 @@
+/* Homepage hero: title on the left, a frame of changing photos on the right, with a small film card and news card floating on its lower edge.
+   A panel in the red of the logo with a faint Faculty emblem stands behind the photo, from the white header to the end of the hero. Loads after style.css and uses its values. */
+.front { margin-top: 0; height: clamp(640px, 100svh, 1300px); overflow: clip; background: #f8f5f3; color: var(--ink); }
+.front::before { content: ""; position: absolute; inset: var(--bar) 0 0 62%; background: url(photos/emblem.svg) center / auto 104% no-repeat, var(--red); }
+
+.front-in { position: absolute; inset: calc(var(--bar) + 20px) var(--gutter) 8px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 40fr) minmax(0, 57fr); gap: 0 clamp(28px, 3.2vw, 80px); }
+.front-say { align-self: center; position: relative; }
+.front-name { color: var(--red); font: 700 clamp(17px, 1.2vw, 24px)/1.2 var(--title); letter-spacing: var(--title-space); }
+#top.front h1 { font-size: min(4.2vw, 8.6svh, 104px); line-height: 1.06; letter-spacing: -.025em; margin: var(--s2) 0 var(--s3); white-space: nowrap; }
+#top.front h1 span { display: block; }
+.front-text { color: var(--grey); font-size: clamp(16px, 1.05vw, 21px); line-height: 1.5; max-width: min(23em, 29vw); text-wrap: pretty; }
+.front .links { margin-top: var(--s4); }
+
+/* photos */
+/* the photo keeps the shape of the approved picture (1.72 : 1); on low screens it gives way a little */
+.front-side { grid-area: 1 / 2; align-self: center; display: flex; flex-direction: column; max-height: 100%; --h: clamp(104px, 12svh, 136px); }
+.front-photos { flex: 0 1 auto; min-height: 0; aspect-ratio: 1.72; position: relative; border: clamp(4px, .36vw, 8px) solid var(--white); border-radius: var(--r); overflow: hidden; background: var(--tint); box-shadow: 0 14px 44px rgb(31 27 27 / .2); }
+.front-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); opacity: 0; transform: scale(1.07); transition: opacity 1.3s ease, transform 8s linear; }
+.front-photos img.on { opacity: 1; transform: none; }
+.front.paused .front-photos img { transition-duration: .01s; }
+.front-photos::after { content: ""; position: absolute; inset: 70% 0 0; background: linear-gradient(transparent, rgb(31 27 27 / .36)); pointer-events: none; }
+.front-caption { position: absolute; z-index: 1; left: var(--s2); top: var(--s2); max-width: calc(100% - 200px); padding: 6px 16px; border-radius: 20px; background: var(--white); color: var(--ink); font-weight: 600; line-height: 1.35; opacity: 0; transition: opacity .8s; } .front-caption.on { opacity: 1; }
+.front-dots { position: absolute; z-index: 1; left: var(--card-pad); bottom: var(--card-pad); display: flex; gap: 10px; }
+.front-dots button { position: relative; width: 44px; height: 24px; }
+.front-dots button::before, .front-dots [aria-current=true]::after { content: ""; position: absolute; inset: 10px 0; border-radius: 4px; background: rgb(255 255 255 / .55); }
+.front-dots button:hover::before { background: rgb(255 255 255 / .8); }
+.front-dots [aria-current=true]::after { background: var(--white); clip-path: inset(0 calc(100% - 100% * var(--run, 0)) 0 0 round 4px); }
+.front .controls { z-index: 1; right: var(--s2); top: var(--s2); bottom: auto; gap: 8px; } .front .controls > button { width: 42px; height: 42px; }
+
+/* two small cards float on the lower edge of the photo, half outside it, so the people stay in view */
+.front-cards { flex: none; align-self: flex-end; position: relative; z-index: 2; display: flex; gap: 12px; height: var(--h); margin: calc(var(--h) * -.45) var(--card-pad) 0 0; }
+.front-cards > * { position: relative; border-radius: calc(var(--r) * .75); overflow: hidden; background: var(--white); box-shadow: 0 10px 30px rgb(31 27 27 / .2); text-align: left; transition: translate .5s var(--ease), box-shadow .5s; }
+.front-cards > :is(:hover, :focus-visible) { translate: 0 -5px; box-shadow: 0 16px 38px rgb(31 27 27 / .28); }
+.front-video { border: 3px solid var(--white); width: calc(var(--h) * 1.45); color: var(--white); }
+.front-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 20%; transition: scale .9s var(--ease); } .front-video:hover img { scale: 1.05; }
+.front-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgb(31 27 27 / .75)); }
+.front-play { position: absolute; z-index: 1; left: 50%; top: 40%; width: 38px; height: 38px; margin: -19px; display: grid; place-content: center; border-radius: 50%; background: var(--white); color: var(--red); } .front-play svg { width: 20px; height: 20px; }
+.front-play::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--white); }
+.move .front:not(.paused) .front-play::before { animation: front-ring 2.6s ease-out infinite; }
+@keyframes front-ring { to { scale: 1.6; opacity: 0; } }
+.front-video > .small { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 9px; font-size: clamp(14px, .8vw, 17px); font-weight: 600; }
+.front-news { width: clamp(300px, 19vw, 380px); display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 8px 18px; color: var(--ink); }
+.front-news > .small { display: flex; align-items: center; gap: 10px; font-size: clamp(13px, .75vw, 16px); font-weight: 600; color: var(--red); }
+.front-news > .small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgb(176 32 36 / .16); margin-left: 4px; }
+.front-news svg { width: 18px; height: 18px; margin-left: auto; transition: transform .5s var(--ease); } .front-news:hover svg { transform: translateX(4px); }
+.front-news > .item-title { font-size: clamp(14px, .8vw, 17px); line-height: 1.32; text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+.front-film { width: min(1200px, 100vw - 40px, (100svh - 80px) * 16 / 9); max-width: none; padding: 0; overflow: hidden; background: var(--ink); }
+.front-film video { display: block; width: 100%; aspect-ratio: 16 / 9; } .front-film .x { z-index: 1; right: 12px; top: 12px; background: var(--white); color: var(--ink); }
+
+/* the first view: the words, then the photo and the cards come up */
+.move .front-say > *, .move .front-photos, .move .front-cards > * { animation: front-up .9s var(--ease) calc(.2s + var(--n, 0) * .1s) backwards; }
+.front-say > :nth-child(2) { --n: 1; } .front-say > :nth-child(3), .front-photos { --n: 2; } .front-say > :nth-child(4) { --n: 3; } .front-cards > :first-child { --n: 5; } .front-cards > :last-child { --n: 6; }
+@keyframes front-up { from { opacity: 0; transform: translateY(28px); } }
+
+/* entrance (hero.js): the Faculty emblem is drawn on red, then opens like a window onto the page. .entering is set in the head of index.html */
+.entering::before { content: ""; position: fixed; inset: 0; z-index: 99; background: var(--red); animation: intro-end 0s 5s forwards; } /* goes by itself if the script fails */
+@keyframes intro-end { to { visibility: hidden; } }
+.intro-draw { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100%; }
+.hold .front-say > *, .hold .front-cards > * { animation-play-state: paused; }
+.came .front-photos { animation: none; } .hold .front-photos img.on { transform: scale(1.18); transition: none; }
+
+@media (min-width: 901px) and (max-width: 1180px) { .front-photos .controls { display: none; } .front-text { font-size: 16px; } .front-news { width: 230px; } }
+@media (max-width: 900px) {
+  .front { display: block; height: auto; padding: calc(var(--bar) + var(--s3)) 0 var(--s5); }
+  .front::before { display: none; } .front-side { position: relative; } .front-side::before { content: ""; position: absolute; inset: 32% calc(var(--gutter) * -1) calc(var(--s5) * -1); background: url(photos/emblem.svg) right -70px bottom -60px / 260px no-repeat, var(--red); }
+  .front-in { position: relative; inset: auto; margin-inline: var(--gutter); display: block; }
+  .front-name { font-size: clamp(14px, 4.25vw, 22px); white-space: nowrap; }
+  .front-text { max-width: 23em; }
+  #top.front h1 { font-size: clamp(38px, 11.4vw, 84px); margin: 12px 0 var(--s2); } .front .links { margin-top: var(--s3); }
+  .front-photos { margin-top: var(--s4); aspect-ratio: 4 / 3; } .front-dots { display: none; } .front-caption { left: 12px; top: 12px; max-width: calc(100% - 84px); padding: 5px 12px; font-size: 14px; } .front-dots button { width: 32px; }
+  .front .controls { right: 12px; top: 12px; clip-path: none !important; pointer-events: auto !important; } .front .controls > button { width: 44px; height: 44px; } .front #prev, .front #next { display: none; }
+  .front-side { max-height: none; display: block; }
+  .front-side { --h: 104px; } .front-cards { justify-content: flex-end; margin: -46px 12px 0; } .front-video { flex: 0 0 118px; } .front-news { flex: 0 1 370px; width: auto; min-width: 0; padding-inline: 14px; } .front-news > .small { white-space: nowrap; } .front-video > .small { left: 10px; right: 6px; font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 360px) { .front-cards { margin-inline: 8px; gap: 8px; } .front-video { flex-basis: 100px; } .front-video > .small { font-size: 12px; } .front-news { padding-inline: 10px; } .front-news > .item-title { font-size: 13px; } }
+
+/* Chinese: taller lines, no tightening */
+:is(:lang(zh-Hant), :lang(zh-Hans)) #top.front h1 { line-height: 1.18; letter-spacing: 0; }
+:is(:lang(zh-Hant), :lang(zh-Hans)) .front-text { line-height: 1.6; }
