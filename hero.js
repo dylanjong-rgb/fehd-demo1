@@ -39,7 +39,7 @@
     if (s) p.style.cssText = s.style.cssText; b.append(p); if (!s) b.append($('.front-play').cloneNode(true));
     b.onclick = () => { if (touch && !pick.classList.contains('open')) pick.classList.add('open'); else show(i - 1); }; pick.append(b);
   });
-  let touch = false; // without a mouse the first tap spreads the pile, the next one chooses; a tap elsewhere closes it
+  let touch = false; // without a mouse the first tap opens the strip, the next one chooses; a tap elsewhere closes it
   addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; if (!pick.contains(e.target)) pick.classList.remove('open'); });
   const keys = [...document.querySelectorAll('.front-switch button')], langs = [...document.querySelectorAll('.lang a:not([aria-current])')].map(a => [a, a.getAttribute('href')]);
   function version(two) {
