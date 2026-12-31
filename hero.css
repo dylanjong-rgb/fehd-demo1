@@ -88,7 +88,14 @@
 .hero-2 .front-loop { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-2 .front-photos::after { inset: 60% 0 0; }
 .hero-2 .front-pick { position: absolute; z-index: 2; left: clamp(-64px, -3vw, -28px); bottom: clamp(24px, 4svh, 48px); display: flex; gap: 6px; padding: 6px; border-radius: var(--r); background: var(--white); box-shadow: 0 10px 30px rgb(31 27 27 / .22); }
-.front-pick button { position: relative; width: clamp(76px, 7.2vw, 140px); aspect-ratio: 1.4; border-radius: calc(var(--r) - 5px); overflow: hidden; }
+/* at rest the pictures lie on one another like a pile; they spread out under the mouse, with the keyboard, or after a tap (.open) */
+.front-pick { --w: clamp(76px, 7.2vw, 140px); }
+.front-pick button { flex: none; box-shadow: 0 0 0 2px var(--white); transition: margin .5s var(--ease); }
+.front-pick button + button { margin-left: calc(var(--w) * -1 + 6px); }
+.front-pick button:nth-child(1) { z-index: 5; } .front-pick button:nth-child(2) { z-index: 4; } .front-pick button:nth-child(3) { z-index: 3; } .front-pick button:nth-child(4) { z-index: 2; } .front-pick button:nth-child(5) { z-index: 1; }
+.front-pick [aria-pressed=true]:nth-child(n) { z-index: 6; }
+.front-pick:is(:hover, .open, :has(:focus-visible)) button + button { margin-left: 0; }
+.front-pick button { position: relative; width: var(--w); aspect-ratio: 1.4; border-radius: calc(var(--r) - 5px); overflow: hidden; }
 .front-pick img { width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); transition: scale .7s var(--ease); } .front-pick button:hover img { scale: 1.06; }
 .front-pick button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 var(--red); transition: box-shadow .25s; } .front-pick [aria-pressed=true]::after { box-shadow: inset 0 0 0 4px var(--red), inset 0 0 0 6px var(--white); }
 .front-pick .front-play { top: 50%; width: 32px; height: 32px; margin: -16px; } .front-pick .front-play::before { display: none; }
@@ -98,6 +105,6 @@
 @media (max-width: 900px) {
   .hero-2 .front-side { position: relative; inset: auto; margin: var(--s4) calc(var(--gutter) * -1) 0; }
   .hero-2 .front-photos { position: relative; aspect-ratio: 1.1; }
-  .hero-2 .front-pick { left: var(--gutter); right: var(--gutter); bottom: auto; position: relative; margin-top: -34px; width: calc(100% - var(--gutter) * 2); left: 0; right: auto; margin-inline: auto; } .front-pick button { flex: 1; width: auto; min-width: 0; aspect-ratio: 1.1; }
+  .hero-2 .front-pick { left: var(--gutter); right: var(--gutter); bottom: auto; position: relative; --w: calc((100vw - var(--gutter) * 2 - 36px) / 5); margin-top: -34px; width: max-content; left: 0; right: auto; margin-inline: auto; } .front-pick button { aspect-ratio: 1.1; }
   .hero-2 .front-cards { right: auto; bottom: auto; left: 12px; top: 12px; } .hero-2 .front-video { height: 44px; flex: none; } .hero-2 .front-caption { top: 68px; }
 }

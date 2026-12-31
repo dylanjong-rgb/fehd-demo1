@@ -37,8 +37,10 @@
   [null, ...shots].forEach((s, i) => {
     const b = document.createElement('button'), p = new Image(); b.type = 'button'; b.setAttribute('aria-label', s ? s.alt : film.getAttribute('aria-label')); p.alt = ''; p.src = s ? s.getAttribute('src') : loop.getAttribute('poster').replace('loop', 'thumb');
     if (s) p.style.cssText = s.style.cssText; b.append(p); if (!s) b.append($('.front-play').cloneNode(true));
-    b.onclick = () => show(i - 1); pick.append(b);
+    b.onclick = () => { if (touch && !pick.classList.contains('open')) pick.classList.add('open'); else show(i - 1); }; pick.append(b);
   });
+  let touch = false; // without a mouse the first tap spreads the pile, the next one chooses; a tap elsewhere closes it
+  addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; if (!pick.contains(e.target)) pick.classList.remove('open'); });
   const keys = [...document.querySelectorAll('.front-switch button')], langs = [...document.querySelectorAll('.lang a:not([aria-current])')].map(a => [a, a.getAttribute('href')]);
   function version(two) {
     root.classList.toggle('hero-2', two); keys.forEach((k, i) => k.setAttribute('aria-pressed', two === (i === 1)));
